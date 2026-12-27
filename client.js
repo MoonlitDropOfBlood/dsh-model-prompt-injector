@@ -228,7 +228,8 @@ window.__ModuleLoader__.load({
       });
 
       // ctx.get() reads the service without the property-accessor inject guard.
-      const remote = ctx.get("remote.modelPromptInjector");
+      // DSH 0.4 registers namespace services as `remote:<ns>`, 0.3 as `remote.<ns>`.
+      const remote = ctx.get("remote:modelPromptInjector") || ctx.get("remote.modelPromptInjector");
 
       // ---- helpers ------------------------------------------------------------
 
